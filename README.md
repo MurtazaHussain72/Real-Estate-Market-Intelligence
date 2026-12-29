@@ -1,1 +1,85 @@
-# Real-Estate-Market-Intelligence
+# Residential Property Market Intelligence
+
+**Using Generative AI for Real Estate Data Analysis, Business Insights and Interactive Visualization**
+
+An end-to-end analytics project using HM Land Registry Price Paid Data (PPD) for England and Wales. Generative AI is used as an analysis and development assistant; analytical decisions and outputs are validated against the source data.
+
+## Project objective
+
+Explore residential property transaction patterns, compare annual market activity, investigate geographic and property-type differences, and publish an interactive dashboard supported by reproducible Python/SQL analysis.
+
+## Current project status
+
+| Phase | Status |
+|---|---|
+| 1. Data understanding and initial audit | Initial audit completed; scope decisions pending |
+| 2. Data research and supporting sources | Not started |
+| 3. Business understanding and KPI design | Not started |
+| 4. AI-assisted Python and SQL analysis | Not started |
+| 5. Evidence-based insights | Not started |
+| 6. Interactive dashboard | Not started |
+| 7. Quality assurance | Not started |
+| 8. Documentation and GitHub Pages | In progress |
+
+## Repository structure
+
+```text
+data/
+  raw/                  # Place pp-2024.csv.gz and pp-2025.csv.gz here locally
+  processed/
+documentation/
+  data_dictionary.md
+notebooks/
+reports/
+  data_audit_report.md
+scripts/
+  01_data_audit.py
+sql/
+dashboard/
+```
+
+The raw compressed datasets are stored in the repository root for now. The audit script expects copies under `data/raw/`; alternatively, update `DATA_DIR` in the script to point to the current location. Do not commit duplicate copies unnecessarily.
+
+## Data source
+
+HM Land Registry Price Paid Data:
+- [About the Price Paid Data](https://www.gov.uk/guidance/about-the-price-paid-data)
+- [Downloads, permitted use and attribution](https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads)
+
+The supplied annual extracts contain 16 headerless fields. See [the project data dictionary](documentation/data_dictionary.md).
+
+**Required attribution when publishing PPD:**  
+Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.
+
+Address data in PPD is also subject to separate permitted-use conditions for Royal Mail and Ordnance Survey address data. Review the current official terms before publishing or reusing address-level information.
+
+## Reproducibility
+
+Install the dependency:
+
+```bash
+pip install pandas
+```
+
+Run the first-pass audit after placing the compressed files in `data/raw/`:
+
+```bash
+python scripts/01_data_audit.py
+```
+
+The script writes a machine-readable audit summary to `reports/data_audit_results.json`.
+
+## Analytical principles
+
+- Preserve raw source files.
+- Document all cleaning rules and assumptions.
+- Do not remove outliers without investigation.
+- Distinguish Standard PPD (Category A) from Additional PPD (Category B).
+- Treat optional address fields differently from required analytical fields.
+- Validate AI-generated code and interpretations.
+- Do not claim causation from descriptive comparisons.
+- Cite HM Land Registry and include required attribution.
+
+## License
+
+Source data is made available by HM Land Registry under the Open Government Licence v3.0, subject to the additional address-data conditions described by HM Land Registry. Project code and documentation licensing can be specified separately.
