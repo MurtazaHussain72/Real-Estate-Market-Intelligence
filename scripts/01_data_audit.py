@@ -5,6 +5,9 @@ Run from the repository root:
 
 Dependencies:
     pandas
+
+The script looks for the compressed source files in data/raw/ first, then
+falls back to the repository root (the current project layout).
 """
 
 from pathlib import Path
@@ -14,10 +17,8 @@ import json
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data" / "raw"
+DATA_DIR_CANDIDATES = [ROOT / "data" / "raw", ROOT]
 
-# The raw PPD files are headerless. Field order follows HM Land Registry's
-# published Price Paid Data schema.
 COLUMNS = [
     "transaction_id",
     "price",
@@ -38,6 +39,16 @@ COLUMNS = [
 ]
 
 
+def find_data_file(year: int) -> Path:
+    filename = f"pp-{year}.csv.gz"
+    for directory in DATA_DIR_CANDIDATES:
+        candidate = directory / filename
+        if candidate.exists():
+            return candidate
+    searched = ", ".join(str(path / filename) for path in DATA_DIR_CANDIDATES)
+    raise FileNotFoundError(f"Could not find {filename}. Searched: {searched}")
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as file:
@@ -56,28 +67,12 @@ def audit_file(path: Path, year: int) -> dict:
         keep_default_na=False,
     )
 
-    # Strip only for quality checks; preserve original raw values in df.
     blank_counts = {
         column: int(df[column].str.strip().eq("").sum())
         for column in COLUMNS
     }
-
     prices = pd.to_numeric(df["price"], errors="coerce")
     dates = pd.to_datetime(df["date_of_transfer"], errors="coerce")
-
-    price_profile = {
-        "min": float(prices.min()),
-        "q25": float(prices.quantile(0.25)),
-        "median": float(prices.median()),
-        "mean": float(prices.mean()),
-        "q75": float(prices.quantile(0.75)),
-        "q95": float(prices.quantile(0.95)),
-        "q99": float(prices.quantile(0.99)),
-        "max": float(prices.max()),
-        "below_1000": int(prices.lt(1000).sum()),
-        "non_positive": int(prices.le(0).sum()),
-        "non_numeric": int(prices.isna().sum()),
-    }
 
     return {
         "file": path.name,
@@ -98,7 +93,19 @@ def audit_file(path: Path, year: int) -> dict:
         "distinct_districts": int(df["district"].nunique()),
         "distinct_counties": int(df["county"].nunique()),
         "distinct_towns_cities": int(df["town_city"].nunique()),
-        "price_profile": price_profile,
+        "price_profile": {
+            "min": float(prices.min()),
+            "q25": float(prices.quantile(0.25)),
+            "median": float(prices.median()),
+            "mean": float(prices.mean()),
+            "q75": float(prices.quantile(0.75)),
+            "q95": float(prices.quantile(0.95)),
+            "q99": float(prices.quantile(0.99)),
+            "max": float(prices.max()),
+            "below_1000": int(prices.lt(1000).sum()),
+            "non_positive": int(prices.le(0).sum()),
+            "non_numeric": int(prices.isna().sum()),
+        },
         "categorical_distributions": {
             column: {
                 str(key): int(value)
@@ -116,14 +123,10 @@ def audit_file(path: Path, year: int) -> dict:
 
 
 def main() -> None:
-    results = []
-    for year in (2024, 2025):
-        path = DATA_DIR / f"pp-{year}.csv.gz"
-        if not path.exists():
-            raise FileNotFoundError(
-                f"Expected {path}. Place the compressed source files in data/raw/."
-            )
-        results.append(audit_file(path, year))
+    results = [
+        audit_file(find_data_file(year), year)
+        for year in (2024, 2025)
+    ]
 
     output_dir = ROOT / "reports"
     output_dir.mkdir(parents=True, exist_ok=True)
