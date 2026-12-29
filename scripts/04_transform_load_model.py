@@ -38,15 +38,25 @@ def connect():
     user = input("Username [root]: ").strip() or "root"
     password = getpass("MySQL password: ")
 
-    return mysql.connector.connect(
-        host=host,
-        port=int(port_text),
-        user=user,
-        password=password,
-        database=DATABASE,
-        autocommit=False,
-        connection_timeout=30,
-    )
+    connection_args = {
+        "host": host,
+        "port": int(port_text),
+        "user": user,
+        "password": password,
+        "database": DATABASE,
+        "autocommit": False,
+        "connection_timeout": 30,
+    }
+
+    # Use separate connections: the staging cursor streams rows while the
+    # write connection commits dimension and fact batches.
+    read_conn = mysql.connector.connect(**connection_args)
+    try:
+        write_conn = mysql.connector.connect(**connection_args)
+    except Exception:
+        read_conn.close()
+        raise
+    return read_conn, write_conn
 
 
 def parse_transfer_date(value):
@@ -293,23 +303,25 @@ def print_reconciliation(conn):
 
 
 def main():
-    conn = None
+    read_conn = None
+    write_conn = None
     try:
-        conn = connect()
+        read_conn, write_conn = connect()
         print("\nConnected to MySQL.")
-        date_map, district_map = load_dimensions(conn)
-        load_fact(conn, date_map, district_map)
-        print_reconciliation(conn)
+        date_map, district_map = load_dimensions(write_conn)
+        load_fact(read_conn, write_conn, date_map, district_map)
+        print_reconciliation(write_conn)
     except (Error, ValueError, KeyError) as exc:
-        if conn is not None and conn.is_connected():
-            conn.rollback()
+        if write_conn is not None and write_conn.is_connected():
+            write_conn.rollback()
         print("\nETL stopped:", exc)
         print("Any already committed batches remain in the fact table.")
         print("The script uses INSERT IGNORE, so rerunning it resumes safely.")
         sys.exit(1)
     finally:
-        if conn is not None and conn.is_connected():
-            conn.close()
+        for conn in (read_conn, write_conn):
+            if conn is not None and conn.is_connected():
+                conn.close()
 
 
 if __name__ == "__main__":
