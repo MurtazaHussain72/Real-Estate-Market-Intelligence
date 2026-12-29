@@ -12,7 +12,7 @@ Explore residential property transaction patterns, compare annual market activit
 
 | Phase | Status |
 |---|---|
-| 1. Data understanding and initial audit | Initial audit completed; scope decisions pending |
+| 1. Data understanding and initial audit | Initial audit completed; Category A scope proposed |
 | 2. Data research and supporting sources | Not started |
 | 3. Business understanding and KPI design | Not started |
 | 4. AI-assisted Python and SQL analysis | Not started |
@@ -25,7 +25,7 @@ Explore residential property transaction patterns, compare annual market activit
 
 ```text
 data/
-  raw/                  # Place pp-2024.csv.gz and pp-2025.csv.gz here locally
+  raw/                  # Optional local location for compressed source files
   processed/
 documentation/
   data_dictionary.md
@@ -36,9 +36,11 @@ scripts/
   01_data_audit.py
 sql/
 dashboard/
+pp-2024.csv.gz
+pp-2025.csv.gz
 ```
 
-The raw compressed datasets are stored in the repository root for now. The audit script expects copies under `data/raw/`; alternatively, update `DATA_DIR` in the script to point to the current location. Do not commit duplicate copies unnecessarily.
+The audit script checks `data/raw/` first and then the repository root, so it works with the current placement of the two compressed files.
 
 ## Data source
 
@@ -51,7 +53,7 @@ The supplied annual extracts contain 16 headerless fields. See [the project data
 **Required attribution when publishing PPD:**  
 Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0.
 
-Address data in PPD is also subject to separate permitted-use conditions for Royal Mail and Ordnance Survey address data. Review the current official terms before publishing or reusing address-level information.
+Address data in PPD is also subject to separate permitted-use conditions for Royal Mail and Ordnance Survey address data. The official terms permit address data for personal/non-commercial use and for display in residential property price information services; other uses may require permission. Review the current terms before publishing address-level information.
 
 ## Reproducibility
 
@@ -61,7 +63,7 @@ Install the dependency:
 pip install pandas
 ```
 
-Run the first-pass audit after placing the compressed files in `data/raw/`:
+Run the first-pass audit from the repository root:
 
 ```bash
 python scripts/01_data_audit.py
@@ -72,9 +74,9 @@ The script writes a machine-readable audit summary to `reports/data_audit_result
 ## Analytical principles
 
 - Preserve raw source files.
+- Use Category A as the proposed primary population for residential-market KPIs; profile Category B separately.
 - Document all cleaning rules and assumptions.
 - Do not remove outliers without investigation.
-- Distinguish Standard PPD (Category A) from Additional PPD (Category B).
 - Treat optional address fields differently from required analytical fields.
 - Validate AI-generated code and interpretations.
 - Do not claim causation from descriptive comparisons.
