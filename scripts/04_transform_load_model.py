@@ -101,7 +101,7 @@ def load_dimensions(conn):
             quarter_number = VALUES(quarter_number),
             month_number = VALUES(month_number),
             month_name = VALUES(month_name),
-            year_month = VALUES(year_month)
+            `year_month` = VALUES(`year_month`)
         """,
         date_rows,
     )
