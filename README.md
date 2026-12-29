@@ -19,7 +19,7 @@ The decision and implementation rules are documented in [Analytical Scope Decisi
 
 | Phase | Status |
 |---|---|
-| 1. Data understanding and initial audit | Initial audit completed; analytical scope approved |
+| 1. Data understanding and initial audit | Initial audit and Category A/B technical validation completed |
 | 2. Data research and supporting sources | Next |
 | 3. Business understanding and KPI design | Not started |
 | 4. AI-assisted Python and SQL analysis | Not started |
@@ -40,8 +40,10 @@ documentation/
 notebooks/
 reports/
   data_audit_report.md
+  category_quality_profile.md
 scripts/
   01_data_audit.py
+  02_category_quality_profile.py
 sql/
 dashboard/
 pp-2024.csv.gz
