@@ -144,9 +144,9 @@ def load_dimensions(conn):
     return date_map, district_map
 
 
-def load_fact(conn, date_map, district_map):
-    read_cur = conn.cursor(buffered=False)
-    write_cur = conn.cursor()
+def load_fact(read_conn, write_conn, date_map, district_map):
+    read_cur = read_conn.cursor(buffered=False)
+    write_cur = write_conn.cursor()
 
     read_cur.execute(
         """
@@ -223,7 +223,7 @@ def load_fact(conn, date_map, district_map):
 
         if len(batch) >= BATCH_SIZE:
             write_cur.executemany(insert_sql, batch)
-            conn.commit()
+            write_conn.commit()
             attempted_count += len(batch)
             batch.clear()
             if attempted_count % 50000 == 0:
@@ -236,7 +236,7 @@ def load_fact(conn, date_map, district_map):
 
     if batch:
         write_cur.executemany(insert_sql, batch)
-        conn.commit()
+        write_conn.commit()
         attempted_count += len(batch)
         batch.clear()
 
