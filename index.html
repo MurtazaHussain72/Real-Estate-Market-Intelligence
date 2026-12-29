@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Residential Property Market Intelligence dashboard using HM Land Registry Price Paid Data for England and Wales.">
+  <title>Property Market Intelligence | England & Wales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/dashboard.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark">PM</span><span><b>Property<span class="brand-light">Intel</span></b><small>MARKET RESEARCH</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-link active" data-page="overview"><span>◫</span> Market overview</button>
+      <button class="nav-link" data-page="districts"><span>⌖</span> District analysis</button>
+      <button class="nav-link" data-page="segments"><span>◈</span> Segments & quality</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>England & Wales · 2024–2025</span><div class="side-note">HM Land Registry<br>Price Paid Data</div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">REAL ESTATE <span>/</span> <b id="crumb-page">MARKET OVERVIEW</b></div><div class="top-actions"><span class="data-status" id="data-status">Checking data…</span><span class="avatar">PM</span></div></header>
+    <section class="page active" id="page-overview">
+      <div class="page-heading"><div><div class="eyebrow">MARKET PULSE · ENGLAND & WALES</div><h1>Residential property<br><em>market overview.</em></h1><p class="subhead">A clear view of recorded transaction activity and prices across the market.</p></div><div class="filter-box"><label for="year-filter">ANALYSIS YEAR</label><select id="year-filter"><option value="all">2024 + 2025</option><option value="2024">2024</option><option value="2025">2025</option></select></div></div>
+      <div class="notice" id="data-notice"><b>Dashboard data not loaded yet.</b> Run <code>python scripts/05_export_dashboard_data.py</code> after configuring the local MySQL connection, then commit the generated <code>dashboard-data.json</code> file.</div>
+      <div class="section-kicker">THE MARKET IN NUMBERS <span>· CATEGORY A / STANDARD PPD</span></div>
+      <div class="kpi-grid">
+        <article class="kpi-card"><div class="kpi-label">RECORDED TRANSACTIONS <span>↗</span></div><div class="kpi-value" id="kpi-count">—</div><div class="kpi-foot">Category A transactions</div></article>
+        <article class="kpi-card accent"><div class="kpi-label">MEDIAN PRICE <span>£</span></div><div class="kpi-value" id="kpi-median">—</div><div class="kpi-foot">Primary price indicator</div></article>
+        <article class="kpi-card"><div class="kpi-label">MEAN PRICE <span>⌁</span></div><div class="kpi-value" id="kpi-mean">—</div><div class="kpi-foot">Supporting price measure</div></article>
+        <article class="kpi-card"><div class="kpi-label">YEAR-ON-YEAR MEDIAN <span>％</span></div><div class="kpi-value" id="kpi-change">—</div><div class="kpi-foot">Raw transaction comparison</div></article>
+      </div>
+      <div class="chart-grid overview-grid">
+        <article class="panel wide"><div class="panel-head"><div><div class="section-kicker">01 / ACTIVITY</div><h2>Monthly transaction rhythm</h2><p>Recorded Category A transactions by transfer month</p></div><span class="chart-tag">MONTHLY</span></div><div id="monthly-chart" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><div class="section-kicker">02 / PROPERTY MIX</div><h2>What is being sold?</h2><p>Transaction count by property type</p></div></div><div id="property-chart" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><div class="section-kicker">03 / PRICE</div><h2>Median by property type</h2><p>GBP · Category A</p></div></div><div id="type-price-chart" class="chart"></div></article>
+      </div>
+      <div class="footnote">Interpretation: transaction counts describe registered records, not total housing demand. Overall price movements can reflect changes in property, tenure and geographic mix.</div>
+    </section>
+    <section class="page" id="page-districts">
+      <div class="page-heading"><div><div class="eyebrow">GEOGRAPHIC LENS · DISTRICT LEVEL</div><h1>Markets are local.<br><em>Explore the spread.</em></h1><p class="subhead">Compare recorded transaction volumes and median prices across districts.</p></div><div class="filter-box"><label for="district-year">ANALYSIS YEAR</label><select id="district-year"><option value="2025">2025</option><option value="2024">2024</option></select></div></div>
+      <div class="notice compact">District price rankings include named district-year groups with at least <b>100 Category A transactions</b>. Transaction count is shown for context. “Not stated” is retained for reconciliation but excluded from rankings.</div>
+      <div class="chart-grid district-grid">
+        <article class="panel wide"><div class="panel-head"><div><div class="section-kicker">04 / PRICE LEADERS</div><h2>Highest median-price districts</h2><p>Eligible district-year groups · GBP</p></div><span class="chart-tag">TOP 15</span></div><div id="district-price-chart" class="chart tall"></div></article>
+        <article class="panel"><div class="panel-head"><div><div class="section-kicker">05 / ACTIVITY</div><h2>Transaction concentration</h2><p>Highest-volume districts</p></div></div><div id="district-volume-chart" class="chart tall"></div></article>
+        <article class="panel wide"><div class="panel-head"><div><div class="section-kicker">06 / CHANGE</div><h2>Where activity shifted</h2><p>Change in recorded transaction count, 2024 to 2025</p></div></div><div id="district-change-chart" class="chart"></div></article>
+      </div>
+    </section>
+    <section class="page" id="page-segments">
+      <div class="page-heading"><div><div class="eyebrow">COMPOSITION · PROPERTY CHARACTERISTICS</div><h1>Look beneath<br><em>the headline.</em></h1><p class="subhead">Explore how property type, build status and tenure shape the transaction mix.</p></div><div class="filter-box"><label for="segment-year">ANALYSIS YEAR</label><select id="segment-year"><option value="all">2024 + 2025</option><option value="2024">2024</option><option value="2025">2025</option></select></div></div>
+      <div class="chart-grid segment-grid">
+        <article class="panel"><div class="panel-head"><div><div class="section-kicker">07 / BUILD STATUS</div><h2>New-build vs established</h2><p>Share of recorded transactions</p></div></div><div id="newbuild-chart" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><div class="section-kicker">08 / TENURE</div><h2>Freehold vs leasehold</h2><p>Share of recorded transactions</p></div></div><div id="tenure-chart" class="chart"></div></article>
+        <article class="panel wide"><div class="panel-head"><div><div class="section-kicker">09 / SEGMENT PRICES</div><h2>Observed median price by segment</h2><p>Compare new-build and established transactions by property type</p></div></div><div id="segment-price-chart" class="chart"></div></article>
+        <article class="panel wide"><div class="panel-head"><div><div class="section-kicker">10 / SEPARATE POPULATION</div><h2>Category B exploration</h2><p>Additional PPD · deliberately separate from Category A headline KPIs</p></div><span class="chart-tag muted-tag">EXPLORATORY</span></div><div id="category-b-chart" class="chart"></div></article>
+      </div>
+      <div class="footnote"><b>Data quality guardrails.</b> Positive-price outliers are not automatically removed. Property type O is retained as Other. PPD does not provide floor area, bedroom count, property condition or full lease-cost information.</div>
+    </section>
+    <footer class="footer"><span>RESIDENTIAL PROPERTY MARKET INTELLIGENCE</span><span>Contains HM Land Registry data © Crown copyright and database right 2021 · OGL v3.0</span></footer>
+  </main>
+</div>
+<script src="assets/dashboard.js"></script>
+</body></html>
