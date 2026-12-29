@@ -63,6 +63,16 @@ Contains HM Land Registry data © Crown copyright and database right 2021. This 
 
 Address data in PPD is also subject to separate permitted-use conditions for Royal Mail and Ordnance Survey address data. The official terms permit address data for personal/non-commercial use and for display in residential property price information services; other uses may require permission. Review the current terms before publishing address-level information.
 
+## Category-wise quality validation
+
+The Category A/B technical profile is documented in [Category-wise Data Quality Profile](reports/category_quality_profile.md). Re-run it with:
+
+```bash
+python scripts/02_category_quality_profile.py
+```
+
+The script generates `reports/category_quality_profile.json` and `reports/category_quality_profile.md`. Low and high prices are flagged for review, not automatically removed.
+
 ## Reproducibility
 
 Install the dependency:
