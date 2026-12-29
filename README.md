@@ -109,3 +109,5 @@ Source data is made available by HM Land Registry under the Open Government Lice
 ## Business understanding and KPI framework
 
 Phase 3 stakeholder needs, business problem statements, business questions, KPI definitions, guardrails and proposed dashboard structure are documented in [Business Understanding and KPI Framework](documentation/business_understanding_and_kpi_framework.md).
+
+Phase 3 has been finalized with the general market-research audience, district-level geography, approved business requirements and a KPI dictionary in [Business Understanding and KPI Framework](documentation/business_understanding_and_kpi_framework.md).
