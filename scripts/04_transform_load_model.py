@@ -103,7 +103,7 @@ def load_dimensions(conn):
         """
         INSERT INTO dim_date
             (date_key, full_date, calendar_year, quarter_number,
-             month_number, month_name, year_month)
+             month_number, month_name, `year_month`)
         VALUES (%s, %s, %s, %s, %s, %s, %s)
         ON DUPLICATE KEY UPDATE
             full_date = VALUES(full_date),
