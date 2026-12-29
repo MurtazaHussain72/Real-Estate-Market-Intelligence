@@ -142,8 +142,6 @@ LEFT JOIN dim_district AS d
         COALESCE(NULLIF(UPPER(TRIM(s.county)), ''), '')
 INNER JOIN dim_property_type AS pt
     ON pt.property_type_key = UPPER(TRIM(s.property_type))
-LEFT JOIN fact_property_transactions AS existing
-    ON existing.transaction_id = TRIM(s.transaction_id)
 WHERE s.transaction_id IS NOT NULL
   AND TRIM(s.transaction_id) <> ''
   AND s.price IS NOT NULL
@@ -155,7 +153,8 @@ WHERE s.transaction_id IS NOT NULL
   AND UPPER(TRIM(s.duration)) IN ('F','L')
   AND UPPER(TRIM(s.ppd_category_type)) IN ('A','B')
   AND UPPER(TRIM(s.record_status)) IN ('A','C','D')
-  AND existing.transaction_id IS NULL;
+ON DUPLICATE KEY UPDATE
+    transaction_id = VALUES(transaction_id);
 
 -- ---------------------------------------------------------------------------
 -- 4. Post-load reconciliation
