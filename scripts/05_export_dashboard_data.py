@@ -22,6 +22,7 @@ DATABASE = "real_estate_market_intelligence"
 
 VIEWS = {
     "annual": "SELECT * FROM v_category_a_year_summary ORDER BY calendar_year",
+    "headline_all": """SELECT ROUND(AVG(CASE WHEN row_num IN (FLOOR((record_count + 1) / 2), FLOOR((record_count + 2) / 2)) THEN price_gbp END), 2) AS median_price_gbp FROM (SELECT price_gbp, ROW_NUMBER() OVER (ORDER BY price_gbp, transaction_id) AS row_num, COUNT(*) OVER () AS record_count FROM v_category_a_transactions) AS ranked""",
     "monthly": "SELECT * FROM v_category_a_monthly_activity ORDER BY month_start",
     "property_type": "SELECT * FROM v_category_a_property_type_year ORDER BY calendar_year, property_type_key",
     "district_year": "SELECT * FROM v_category_a_district_year ORDER BY calendar_year, district_name",
