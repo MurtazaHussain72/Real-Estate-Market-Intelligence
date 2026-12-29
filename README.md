@@ -8,12 +8,19 @@ An end-to-end analytics project using HM Land Registry Price Paid Data (PPD) for
 
 Explore residential property transaction patterns, compare annual market activity, investigate geographic and property-type differences, and publish an interactive dashboard supported by reproducible Python/SQL analysis.
 
+## Approved analytical scope
+
+- **Category A (Standard PPD):** Primary population for residential-market KPIs, core analysis and headline dashboard metrics.
+- **Category B (Additional PPD):** Separate exploratory population. It is not mixed into primary residential KPIs by default.
+
+The decision and implementation rules are documented in [Analytical Scope Decision](documentation/analytical_scope_decision.md).
+
 ## Current project status
 
 | Phase | Status |
 |---|---|
-| 1. Data understanding and initial audit | Initial audit completed; Category A scope proposed |
-| 2. Data research and supporting sources | Not started |
+| 1. Data understanding and initial audit | Initial audit completed; analytical scope approved |
+| 2. Data research and supporting sources | Next |
 | 3. Business understanding and KPI design | Not started |
 | 4. AI-assisted Python and SQL analysis | Not started |
 | 5. Evidence-based insights | Not started |
@@ -28,6 +35,7 @@ data/
   raw/                  # Optional local location for compressed source files
   processed/
 documentation/
+  analytical_scope_decision.md
   data_dictionary.md
 notebooks/
 reports/
@@ -74,7 +82,7 @@ The script writes a machine-readable audit summary to `reports/data_audit_result
 ## Analytical principles
 
 - Preserve raw source files.
-- Use Category A as the proposed primary population for residential-market KPIs; profile Category B separately.
+- Use Category A for primary residential-market KPIs and Category B for separate exploratory analysis.
 - Document all cleaning rules and assumptions.
 - Do not remove outliers without investigation.
 - Treat optional address fields differently from required analytical fields.
