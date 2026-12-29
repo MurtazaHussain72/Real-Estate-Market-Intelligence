@@ -163,3 +163,79 @@ The project will be considered analytically complete when:
 - Geographic comparison grain: district for initial analysis.
 - Proposed minimum district sample for price rankings: 100 transactions per district-year, subject to sensitivity testing.
 - No predictive modelling in the current project scope.
+
+## 11. Finalized business requirements (approved)
+
+### BR-01. Audience and purpose
+The dashboard's primary audience is general real-estate market research. It should explain observed transaction activity and price patterns clearly to a broad audience, without assuming specialist lending, valuation or investment workflows.
+
+### BR-02. Geographic grain
+District is the primary geographic comparison level. Town/city may be used as supporting detail only where useful, but it is not a primary dashboard ranking level.
+
+### BR-03. Analytical population
+All headline KPIs and primary dashboard visuals use Category A by default. Category B is shown only in a clearly labelled separate exploratory section/page and must not be included in Category A totals.
+
+### BR-04. Time period and date grain
+The initial comparison covers calendar years 2024 and 2025. Monthly trends use the transfer completion date and calendar month. Do not use registration date or publication date as a substitute.
+
+### BR-05. Price measures
+Median transaction price is the primary price measure. Mean transaction price is supporting context. All prices are reported in GBP. Raw year-on-year changes must be labelled as transaction-level comparisons, not a like-for-like house-price index.
+
+### BR-06. Geographic ranking reliability
+District median-price rankings include only district-year groups with at least 100 Category A transactions. Show transaction count alongside the median. The 100-record threshold is a project presentation rule, not an official statistical standard; test its sensitivity before publication.
+
+### BR-07. Missing geography
+Blank or unavailable district values must be retained in a clearly labelled "Not stated" group for reconciliation, but excluded from named-district rankings. Do not silently discard these records.
+
+### BR-08. Outlier handling
+Low/high price thresholds are screening flags only. Do not remove positive-price records automatically. Any exclusion must have a documented rule, reason, record count and before/after reconciliation.
+
+### BR-09. Scope of conclusions
+The dashboard describes registered transaction records. It must not claim to measure all housing demand, affordability, property value, investment returns or causal drivers without additional data.
+
+## 12. Final KPI dictionary
+
+| KPI ID | KPI | Exact definition | Grain / breakdown | Guardrail |
+|---|---|---|---|---|
+| KPI-01 | Category A transactions | Count of unique transaction_id where ppd_category_type = A | Year; monthly; district; property type | Reconcile to source category counts |
+| KPI-02 | Median transaction price | Median price where ppd_category_type = A | Year; month where useful; district; property type | Show transaction count; do not label as HPI |
+| KPI-03 | Monthly transactions | Count of unique transaction_id where category = A, grouped by calendar month of date_of_transfer | Month and year | Use transfer date; retain full calendar sequence |
+| KPI-04 | Mean transaction price | Arithmetic mean of price where category = A | Year and selected segments | Supporting metric; sensitive to high values |
+| KPI-05 | Property-type transaction share | Count for a property type / total Category A transactions in same filter context | Year; D/S/T/F | Shares should sum to 100% when all valid types included |
+| KPI-06 | New-build share | Category A transactions with old_new = Y / all Category A transactions | Year; district; property type | Show counts as well as percentages |
+| KPI-07 | Freehold share | Category A transactions with duration = F / all Category A transactions | Year; district; property type | Show counts as well as percentages |
+| KPI-08 | District transaction count | Count of unique Category A transaction_id by district | District and year | Include Not stated separately; exclude it from named rankings |
+| KPI-09 | District median price | Median Category A price by district and year | District and year | Rank only groups with at least 100 transactions; show count |
+| KPI-10 | Median by segment | Median Category A price by old_new, duration and/or property_type | Segment and year | Avoid comparing segments without sample context |
+
+### KPI formula notes
+
+- Transaction count: COUNT(DISTINCT transaction_id), with Category A filter.
+- Median: MEDIAN(price) under Category A filter and current visual/filter context.
+- Mean: AVERAGE(price) under Category A filter and current visual/filter context.
+- Share: numerator count divided by denominator count in the same year and filter context. For property-type share, denominator is all Category A transactions in that context; for new-build and freehold share, denominator is all Category A transactions in that context.
+- District price eligibility: district-year transaction count >= 100.
+- Month: derive a month-start date from date_of_transfer to support correct chronological sorting.
+
+No performance targets are set at this stage because the project is a descriptive market-analysis exercise, not an operating team with controllable performance levers. We will report observed values and comparisons rather than invent targets.
+
+## 13. Final dashboard requirements
+
+### Page 1: Market Overview
+- Headline cards: Category A transaction count, median price, mean price.
+- Monthly transaction-count trend.
+- Property-type transaction mix and median price.
+- New-build and tenure composition.
+
+### Page 2: District Analysis
+- District transaction count.
+- District median price with transaction count.
+- Eligible top/bottom district comparisons (minimum 100 transactions per district-year).
+- Year selector and property-type filter.
+- "Not stated" geography shown for reconciliation but not ranked as a district.
+
+### Page 3: Segments and Data Quality
+- New-build/established, freehold/leasehold and property-type comparisons.
+- Low/high price review bands and category/type context.
+- Separate Category B exploratory results.
+- Clear notes on dataset coverage, missingness and interpretation limits.
