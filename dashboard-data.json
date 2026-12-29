@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "project": "Residential Property Market Intelligence",
+    "source": "HM Land Registry Price Paid Data",
+    "period": "2024-2025",
+    "primary_population": "Category A (Standard PPD)",
+    "secondary_population": "Category B (Additional PPD), separate exploratory analysis",
+    "generated_at": null,
+    "currency": "GBP",
+    "district_ranking_minimum_transactions": 100
+  },
+  "annual": [],
+  "monthly": [],
+  "property_type": [],
+  "district_year": [],
+  "district_ranking": [],
+  "district_change": [],
+  "new_build": [],
+  "tenure": [],
+  "category_b": [],
+  "category_comparison": []
+}
