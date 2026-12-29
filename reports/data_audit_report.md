@@ -7,11 +7,11 @@
 
 ## 1. Executive summary
 
-Both compressed files were successfully read as headerless, 16-column CSV datasets. The supplied files contain:
+Both compressed files were successfully read as headerless, 16-column CSV datasets.
 
 | Metric | 2024 | 2025 |
 |---|---:|---:|
-| Transaction records | 932,974 | 1,004,363 |
+| Transaction records (all PPD categories) | 932,974 | 1,004,363 |
 | Columns | 16 | 16 |
 | Distinct nonblank postcodes | 526,649 | 561,746 |
 | Distinct districts | 318 | 318 |
@@ -27,7 +27,9 @@ Both compressed files were successfully read as headerless, 16-column CSV datase
 
 Combined volume: **1,937,337 transaction records**.
 
-## 2. Price profile (all supplied records; not yet a final residential-only scope)
+## 2. All-record price profile
+
+The following profile includes both Standard (A) and Additional (B) PPD records. It is useful for describing the supplied files but is not the primary residential-market population.
 
 | Metric | 2024 | 2025 |
 |---|---:|---:|
@@ -41,15 +43,45 @@ Combined volume: **1,937,337 transaction records**.
 | Maximum | £180,000,000 | £793,020,000 |
 | Records below £1,000 | 568 | 627 |
 
-### Early year-over-year comparison
+### All-record year-over-year comparison
 
 - Record count increased by 71,389, or approximately **7.65%**.
 - Median transaction price increased by £5,000, or approximately **1.79%**.
 - Mean transaction price decreased by approximately £6,477, or **1.62%**.
 
-These are descriptive comparisons of the supplied annual extracts. They are **not** yet a like-for-like house-price index or proof of market-wide price appreciation. Transaction mix, geography, property type, category scope and unusually high/low records can affect averages.
+These are descriptive comparisons of all supplied records, not a like-for-like house-price index or proof of market-wide price appreciation.
 
-## 3. Blank-value profile
+## 3. Category A vs Category B: key scope finding
+
+HM Land Registry defines Category A as Standard PPD, covering single residential properties sold for full market value. Category B is Additional PPD and includes several other transaction types; the underlying transaction reasons are not separately identifiable within Category B.
+
+| Category | 2024 records | 2025 records |
+|---|---:|---:|
+| A: Standard PPD | 764,804 | 831,521 |
+| B: Additional PPD | 168,170 | 172,842 |
+
+The observed property-type distribution confirms why this distinction matters: every `O` (Other) record in the supplied files is Category B. Category B also contains records with D, S, T and F property types, so it cannot be treated as a simple synonym for `Other`.
+
+### Category A-only baseline
+
+For the primary residential-market analysis, Category A is the recommended starting population.
+
+| Metric | 2024 Category A | 2025 Category A |
+|---|---:|---:|
+| Transactions | 764,804 | 831,521 |
+| Median price | £291,000 | £299,999 |
+| Mean price | £369,895.02 | £373,075.16 |
+
+Within Category A:
+- Transaction count increased by approximately **8.72%**.
+- Median transaction price increased by approximately **3.09%**.
+- Mean transaction price increased by approximately **0.86%**.
+
+These are still unadjusted transaction-level comparisons. Changes in the mix of locations and property types can affect the results. They must not be presented as a like-for-like house-price index.
+
+**Proposed scope decision:** Use Category A as the primary dataset for residential-market KPIs and dashboard headline metrics. Keep Category B in a separate exploratory appendix or analysis section, with its limitations clearly labelled. Confirm this scope before the cleaning phase.
+
+## 4. Blank-value profile (all records)
 
 | Field | 2024 blank | 2024 % | 2025 blank | 2025 % |
 |---|---:|---:|---:|---:|
@@ -60,7 +92,7 @@ These are descriptive comparisons of the supplied annual extracts. They are **no
 
 The other 12 fields had no blank strings in the supplied files. SAON and Locality missingness is not automatically a data-quality defect: both are optional address components in many records. Postcode and Street missingness need further investigation in context.
 
-## 4. Category distributions
+## 5. Category distributions
 
 ### Property type
 
@@ -80,11 +112,9 @@ The other 12 fields had no blank strings in the supplied files. SAON and Localit
 | Old/New | Y | Newly built | 89,924 | 74,210 |
 | Duration | F | Freehold | 717,524 | 782,359 |
 | Duration | L | Leasehold | 215,450 | 222,004 |
-| PPD category | A | Standard | 764,804 | 831,521 |
-| PPD category | B | Additional | 168,170 | 172,842 |
 | Record status | A | Addition | 932,974 | 1,004,363 |
 
-## 5. Data-quality observations
+## 6. Data-quality observations
 
 ### Checks passed in the initial audit
 
@@ -98,22 +128,22 @@ The other 12 fields had no blank strings in the supplied files. SAON and Localit
 
 ### Items requiring investigation before cleaning
 
-1. **Very low prices:** 568 records in 2024 and 627 in 2025 are below £1,000. Do not delete automatically; inspect category, property type, addresses and source context.
+1. **Very low prices:** 568 records in 2024 and 627 in 2025 are below £1,000 across all categories. Do not delete automatically; inspect category, property type, addresses and source context.
 2. **Extreme high prices:** Maximum prices are £180 million in 2024 and £793.02 million in 2025. Investigate these records and their transaction categories before deciding whether they are valid, unusual or unsuitable for specific visual scales.
-3. **Category B scope:** Additional PPD has a different transaction definition from Standard PPD. Decide and document the inclusion rule for the main residential-market analysis.
-4. **Property type O:** The residual Other category requires careful interpretation. Do not automatically describe every O record as a conventional residential home.
+3. **Category B scope:** Keep Additional PPD separate from the primary residential analysis unless an explicit question justifies its use.
+4. **Property type O:** The residual Other category requires careful interpretation; in these extracts, all O records are in Category B.
 5. **Missing address components:** Distinguish optional fields (SAON, Locality) from fields needed for geographic grouping (Postcode, District, County).
 6. **Annual extract versioning:** Record the exact download date/source version in project metadata. Annual files may be refreshed; preserve file hashes to make the audit reproducible.
 
-## 6. Scope and methodological cautions
+## 7. Scope and methodological cautions
 
-- HM Land Registry describes PPD as information on property sales in England and Wales that are sold for value and lodged for registration, subject to exclusions.
+- HM Land Registry PPD contains property sales in England and Wales that are sold for value and lodged for registration, subject to exclusions.
 - The transfer date is the completion date on the deed, not the date the transaction was registered or published.
-- PPD excludes certain transactions, including sales not lodged for registration and transfers not made for value. Therefore, this dataset is not a complete record of every property transfer.
+- Annual files are collated by transaction/deed date and are updated monthly, so record the download date used for reproducibility.
 - Raw counts and median/mean prices are transaction-based. They should not be interpreted as a repeat-sales index.
-- The current audit describes the complete supplied extracts. The primary analysis population has **not yet** been finalized.
+- Category A is the proposed primary residential-market population; Category B is kept separate pending any specific secondary analysis.
 
-## 7. Source and reproducibility metadata
+## 8. Source and reproducibility metadata
 
 | File | Compressed size | SHA-256 |
 |---|---:|---|
@@ -123,13 +153,13 @@ The other 12 fields had no blank strings in the supplied files. SAON and Localit
 Audit script: `scripts/01_data_audit.py`  
 Data dictionary: `documentation/data_dictionary.md`
 
-## 8. Next steps
+## 9. Next steps
 
-1. Confirm the exact official source/download date for both annual extracts.
-2. Review the data dictionary and category definitions.
-3. Profile low-price and high-price records with their category/type/address context.
-4. Decide the primary analytical scope (especially Category A/B and Property Type O).
-5. Only then design cleaning rules and create a processed dataset.
+1. Confirm and record the official source/download date for both annual extracts.
+2. Review and approve the proposed Category A primary scope.
+3. Profile low-price and high-price Category A records with transaction and property context.
+4. Complete field-level validation and document cleaning rules.
+5. Create the reproducible processed dataset only after scope and rules are approved.
 
 ## Official sources
 
