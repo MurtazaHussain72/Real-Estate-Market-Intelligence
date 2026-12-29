@@ -105,3 +105,7 @@ The script writes a machine-readable audit summary to `reports/data_audit_result
 ## License
 
 Source data is made available by HM Land Registry under the Open Government Licence v3.0, subject to the additional address-data conditions described by HM Land Registry. Project code and documentation licensing can be specified separately.
+
+## Business understanding and KPI framework
+
+Phase 3 stakeholder needs, business problem statements, business questions, KPI definitions, guardrails and proposed dashboard structure are documented in [Business Understanding and KPI Framework](documentation/business_understanding_and_kpi_framework.md).
