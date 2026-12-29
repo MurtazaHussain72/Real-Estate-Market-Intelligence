@@ -39,7 +39,7 @@ CREATE TABLE IF NOT EXISTS dim_date (
     quarter_number TINYINT NOT NULL,
     month_number TINYINT NOT NULL,
     month_name VARCHAR(12) NOT NULL,
-    year_month CHAR(7) NOT NULL,
+    `year_month` CHAR(7) NOT NULL,
     PRIMARY KEY (date_key),
     UNIQUE KEY uq_dim_date_full_date (full_date)
 ) ENGINE=InnoDB;
