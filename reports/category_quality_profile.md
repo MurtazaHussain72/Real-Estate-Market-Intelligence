@@ -69,3 +69,36 @@ The largest values in Category B are predominantly property type O. However, Cat
 ## Limitations
 
 This is a structural and distributional validation, not a legal review. The data alone does not establish whether an individual transaction is an arm's-length market sale, whether it covers multiple assets, or whether an extreme price is erroneous.
+
+
+## Detailed categorical composition
+
+| Year | Category | D | S | T | F | O |
+|---:|:---:|---:|---:|---:|---:|---:|
+| 2024 | A | 199,772 | 227,224 | 204,313 | 133,495 | 0 |
+| 2024 | B | 11,976 | 25,193 | 46,011 | 30,641 | 54,349 |
+| 2025 | A | 221,553 | 250,764 | 224,093 | 135,111 | 0 |
+| 2025 | B | 12,369 | 26,373 | 49,604 | 31,496 | 53,000 |
+
+| Year | Category | Established N | New Y | Freehold F | Leasehold L |
+|---:|:---:|---:|---:|---:|---:|
+| 2024 | A | 691,633 | 73,171 | 596,105 | 168,699 |
+| 2024 | B | 151,417 | 16,753 | 121,419 | 46,751 |
+| 2025 | A | 770,664 | 60,857 | 657,625 | 173,896 |
+| 2025 | B | 159,489 | 13,353 | 124,734 | 48,108 |
+
+## Low-price breakdown by property type
+
+| Year | Category | Below £1,000 by type |
+|---:|:---:|---|
+| 2024 | A | F: 2 |
+| 2024 | B | O: 566 |
+| 2025 | A | F: 4; S: 2; D: 1 |
+| 2025 | B | O: 620 |
+
+## Additional interpretation
+
+- In Category A, the median increased from £291,000 in 2024 to £299,999 in 2025 (+3.09%). This is an unadjusted transaction-level median comparison, not a like-for-like house price index.
+- Category B's mean is much higher than its median in both years (£540,490 vs £215,000 in 2024; £495,643 vs £215,000 in 2025), consistent with a highly right-skewed distribution.
+- Category A's 2024 maximum (£74.933m) is a flat/maisonette record; the 2025 maximum (£53m) is detached. This is another reason not to define a universal high-price deletion rule.
+- The Category B top 5 values in both years are all type O, but Category B overall also includes D/S/T/F records. Category B must not be treated as synonymous with O.
