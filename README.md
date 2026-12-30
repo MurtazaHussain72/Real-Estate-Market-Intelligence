@@ -60,6 +60,25 @@ The dashboard is organised into three analytical pages:
 
 **Dashboard interaction:** Year filters update the relevant charts. The “Where activity shifted” chart is intentionally a fixed 2024-versus-2025 comparison, so it does not change when the district page year selector changes.
 
+## Dashboard preview
+
+Explore the live dashboard or preview the three main analytical pages below.
+
+### Market Overview
+![Market Overview dashboard](assets/Screenshots/market-overview.png)
+
+*Headline Category A metrics, monthly transaction activity, property mix and median price by property type.*
+
+### District Analysis
+![District Analysis dashboard](assets/Screenshots/district-analysis.png)
+
+*District-level median price leaders, transaction concentration and changes in recorded activity between 2024 and 2025.*
+
+### Segments & Data Quality
+![Segments and Data Quality dashboard](assets/Screenshots/segments-quality.png)
+
+*New-build and tenure mix, segment median prices, separate Category B exploration and data-quality guardrails.*
+
 ## Data and analytical scope
 
 The project uses HM Land Registry Price Paid Data for 2024 and 2025. The annual source extracts contain 16 fields and are supplied as compressed CSV files.
@@ -134,6 +153,7 @@ More detail: [Data Architecture and Schema](documentation/data_architecture_and_
 .
 ├── .github/workflows/          # GitHub Pages deployment workflow
 ├── assets/
+│   ├── Screenshots/            # Dashboard page previews
 │   ├── dashboard.css           # Dashboard styling
 │   └── dashboard.js            # Dashboard rendering and interactions
 ├── documentation/
