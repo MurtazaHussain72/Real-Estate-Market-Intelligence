@@ -18,6 +18,9 @@
       <button class="nav-link active" data-page="overview"><span>◫</span> Market overview</button>
       <button class="nav-link" data-page="districts"><span>⌖</span> District analysis</button>
       <button class="nav-link" data-page="segments"><span>◈</span> Segments & quality</button>
+      <button class="nav-link" data-page="insights"><span>✦</span> Decision insights</button>
+      <button class="nav-link" data-page="shortlist"><span>▤</span> District shortlist</button>
+      <button class="nav-link" data-page="explorer"><span>◇</span> Segment explorer</button>
     </nav>
     <div class="sidebar-bottom"><div class="status-dot"></div><span>England & Wales · 2024–2025</span><div class="side-note">HM Land Registry<br>Price Paid Data</div></div>
   </aside>
@@ -59,6 +62,29 @@
       </div>
       <div class="footnote"><b>Data quality guardrails.</b> Positive-price outliers are not automatically removed. Property type O is retained as Other. PPD does not provide floor area, bedroom count, property condition or full lease-cost information.</div>
     </section>
+
+<section class="page" id="page-insights">
+<div class="page-heading"><div><div class="eyebrow">EVIDENCE-LED INTERPRETATION · CATEGORY A</div><h1>From data to<br><em>decision signals.</em></h1><p class="subhead">A concise reading of observed market prices and recorded transaction activity.</p></div></div>
+<div class="notice compact">Descriptive market signals, not investment recommendations or forecasts. Transaction counts measure registered records, not total demand; price differences do not establish affordability or future returns.</div>
+<div class="kpi-grid" id="insight-kpis"></div><div class="section-kicker">WHAT THE DATA SAYS</div><div class="insight-grid" id="insight-cards"></div>
+<article class="panel"><div class="panel-head"><div><div class="section-kicker">11 / DISTRICT ACTIVITY</div><h2>Largest changes in recorded activity</h2><p>2024 to 2025 · percentage change</p></div></div><div id="insight-change-chart" class="chart tall"></div></article>
+</section>
+<section class="page" id="page-shortlist">
+<div class="page-heading"><div><div class="eyebrow">GEOGRAPHIC COMPARISON · DISTRICT LEVEL</div><h1>Build a district<br><em>shortlist.</em></h1><p class="subhead">Compare price levels and recorded activity using transparent sorting criteria.</p></div><div class="filter-box"><label for="shortlist-year">ANALYSIS YEAR</label><select id="shortlist-year"><option value="2025">2025</option><option value="2024">2024</option></select></div></div>
+<div class="notice compact">Named districts with at least 100 Category A transactions are included. Lower median price is not the same as affordability or better value. Transaction counts are context, not a demand measure.</div>
+<div class="shortlist-toolbar"><div><label for="district-sort">RANK DISTRICTS BY</label><select id="district-sort"><option value="median_asc">Lowest median price</option><option value="median_desc">Highest median price</option><option value="count_desc">Most transactions</option><option value="change_desc">Largest activity increase</option><option value="change_asc">Largest activity decrease</option></select></div><div class="table-count" id="shortlist-count"></div></div>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Rank</th><th>District</th><th>County</th><th>Median price</th><th>Transactions</th><th>Activity change</th></tr></thead><tbody id="shortlist-body"></tbody></table></div>
+<div class="footnote">Activity change compares 2025 with 2024 for all rows. District medians are transaction-price summaries, not a like-for-like house price index.</div>
+</section>
+<section class="page" id="page-explorer">
+<div class="page-heading"><div><div class="eyebrow">PROPERTY MIX · SEGMENT COMPARISON</div><h1>Explore the<br><em>property segments.</em></h1><p class="subhead">See how observed prices and transaction mix vary by property characteristics.</p></div><div class="filter-box"><label for="explorer-year">ANALYSIS YEAR</label><select id="explorer-year"><option value="all">2024 + 2025</option><option value="2024">2024</option><option value="2025">2025</option></select></div></div>
+<div class="filter-row"><div class="filter-box"><label for="explorer-type">PROPERTY TYPE</label><select id="explorer-type"><option value="ALL">All property types</option><option value="D">Detached</option><option value="S">Semi-detached</option><option value="T">Terraced</option><option value="F">Flats / Maisonettes</option><option value="O">Other</option></select></div></div>
+<div class="kpi-grid" id="explorer-kpis"></div><div class="chart-grid">
+<article class="panel"><div class="panel-head"><div><div class="section-kicker">12 / PRICE PROFILE</div><h2>Median price by build status</h2><p>Selected property type · GBP</p></div></div><div id="explorer-build-chart" class="chart"></div></article>
+<article class="panel"><div class="panel-head"><div><div class="section-kicker">13 / TENURE PROFILE</div><h2>Median price by tenure</h2><p>Selected property type · GBP</p></div></div><div id="explorer-tenure-chart" class="chart"></div></article>
+<article class="panel wide"><div class="panel-head"><div><div class="section-kicker">14 / TRANSACTION MIX</div><h2>Recorded transactions by segment</h2><p>Build status and tenure transaction counts</p></div></div><div id="explorer-count-chart" class="chart"></div></article></div>
+<div class="footnote">Segment medians describe transactions recorded in each group. Differences may reflect property size, location and mix, which this dataset cannot fully control.</div>
+</section>
     <footer class="footer"><span>RESIDENTIAL PROPERTY MARKET INTELLIGENCE</span><span>Contains HM Land Registry data © Crown copyright and database right 2021 · OGL v3.0</span></footer>
   </main>
 </div>
